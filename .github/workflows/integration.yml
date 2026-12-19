@@ -1,0 +1,49 @@
+name: Integration CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    name: Build and Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Inspect build environment
+        run: |
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Reference: $GITHUB_REF"
+          echo "Event SHA: $GITHUB_SHA"
+          echo "Checked out commit:"
+          git rev-parse HEAD
+          dotnet --version
+          dotnet --info
+
+      - name: Restore dependencies
+        run: dotnet restore TicketCatalog.slnx
+
+      - name: Build solution
+        run: dotnet build TicketCatalog.slnx -c Release --no-restore
+
+      - name: Run automated tests
+        run: dotnet test TicketCatalog.slnx -c Release --no-build
