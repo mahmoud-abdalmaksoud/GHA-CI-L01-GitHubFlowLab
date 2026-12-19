@@ -16,4 +16,24 @@ public class CatalogTests
     [InlineData(1, -1, false)]
     [InlineData(999, 1, false)]
     public void AvailabilityRules(int id, int quantity, bool expected) => Assert.Equal(expected, catalog.IsAvailable(id, quantity));
+
+    [Theory]
+    [InlineData(1, 50)]
+    [InlineData(4, 200)]
+    [InlineData(5, 225)]
+    [InlineData(6, 270)]
+    [InlineData(10, 450)]
+    public void BulkDiscount_ShouldCalculateExpectedPrice(
+        int quantity,
+        int expectedPrice)
+    {
+        // Arrange
+        var service = new CatalogService();
+
+        // Act
+        var actualPrice = service.CalculateTotalPrice(1, quantity);
+
+        // Assert
+        Assert.Equal((decimal)expectedPrice, actualPrice);
+    }
 }

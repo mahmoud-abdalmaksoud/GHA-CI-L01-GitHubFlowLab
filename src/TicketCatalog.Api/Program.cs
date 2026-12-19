@@ -11,6 +11,6 @@ app.MapGet("/api/tickets/{id:int}/availability", IResult (int id, int quantity, 
     if (quantity <= 0) return Results.BadRequest(new { error = "Quantity must be positive" });
     var ticket = catalog.Find(id);
     if (ticket is null) return Results.NotFound();
-    return Results.Ok(new { available = catalog.IsAvailable(id, quantity), totalPrice = ticket.Price * quantity });
+    return Results.Ok(new { available = catalog.IsAvailable(id, quantity), totalPrice = catalog.CalculateTotalPrice(id, quantity) });
 });
 app.Run();
