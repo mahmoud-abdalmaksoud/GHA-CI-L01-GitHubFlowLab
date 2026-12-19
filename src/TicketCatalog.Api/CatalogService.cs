@@ -6,4 +6,18 @@ public sealed class CatalogService
     public IReadOnlyList<Ticket> GetAll() => Array.AsReadOnly(tickets);
     public Ticket? Find(int id) => tickets.FirstOrDefault(t => t.Id == id);
     public bool IsAvailable(int id, int quantity) => quantity > 0 && Find(id) is { } ticket && ticket.Stock >= quantity;
+    public decimal CalculateTotalPrice(int id, int quantity)
+    {
+        if (quantity <= 0) throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be positive");
+        var ticket = Find(id) ?? throw new KeyNotFoundException($"Ticket {id} not found");
+
+        var subtotal = ticket.Price * quantity;
+
+        var discountRate = quantity >= 5
+            ? 0.10m
+            : 0m;
+
+        var totalPrice = subtotal * (1m - discountRate);
+        return totalPrice;
+    }
 }
