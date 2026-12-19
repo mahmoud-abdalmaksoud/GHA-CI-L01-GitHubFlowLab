@@ -1,0 +1,10 @@
+@host = http://localhost:5080
+GET {{host}}/health
+###
+GET {{host}}/api/tickets
+###
+GET {{host}}/api/tickets/1/availability?quantity=10
+###
+GET {{host}}/api/tickets/1/availability?quantity=11
+###
+GET {{host}}/api/tickets/999

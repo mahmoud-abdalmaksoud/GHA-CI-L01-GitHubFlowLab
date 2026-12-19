@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/TicketCatalog.Api/TicketCatalog.Api.csproj" />
+  <Project Path="tests/TicketCatalog.Tests/TicketCatalog.Tests.csproj" />
+</Solution>
